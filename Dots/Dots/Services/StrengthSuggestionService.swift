@@ -12,14 +12,17 @@ import FoundationModels
 @available(iOS 26.0, *)
 @Generable
 struct StrengthSuggestion {
-    @Guide(description: "강점 이름. 20자 이하의 짧은 명사구. 예: 디자인 시스템")
+    @Guide(description: "강점 이름. 하는 일이 아니라 그 일을 해내는 역량을 20자 이하의 짧은 명사구로. 예: 갈등 조율, 데이터 해석, 발표 구성")
     var name: String
 
-    @Guide(description: "강점 수준. 0은 약함, 1은 보통, 2는 강함", .range(0...2))
+    @Guide(description: "강점 수준. 0은 약함, 1은 보통, 2는 강함. 기록이 한두 개뿐이면 0 또는 1", .range(0...2))
     var level: Int
 
     @Guide(description: "기록에서 그렇게 판단한 근거를 한 문장으로")
     var reason: String
+
+    @Guide(description: "이미 등록된 강점 중 같은 역량이 있으면 그 강점 이름을 그대로 쓰고, 정말 새로운 역량이면 빈 문자열")
+    var existingStrength: String
 }
 
 @available(iOS 26.0, *)
@@ -65,39 +68,65 @@ enum StrengthSuggestionService {
     static let maxNotes = 20
     static let maxNoteLength = 300
 
-    static func analyze(notes: [String], existing: [String]) async throws -> [StrengthSuggestion] {
+    /// 기록 한 줄. strength는 사용자가 그 기록을 남긴 강점 이름(없으면 nil).
+    struct NoteInput {
+        var strength: String?
+        var text: String
+    }
+
+    static func analyze(notes: [NoteInput], existing: [String]) async throws -> [StrengthSuggestion] {
         if let reason = unavailableReason { throw ServiceError.unavailable(reason) }
 
         let cleaned = notes
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
+            .map { NoteInput(strength: $0.strength, text: $0.text.trimmingCharacters(in: .whitespacesAndNewlines)) }
+            .filter { !$0.text.isEmpty }
             .prefix(maxNotes)
-            .map { String($0.prefix(maxNoteLength)) }
+            .map { NoteInput(strength: $0.strength, text: String($0.text.prefix(maxNoteLength))) }
         guard !cleaned.isEmpty else { throw ServiceError.noNotes }
 
         let session = LanguageModelSession(instructions: """
-            당신은 사람이 쓴 학습·업무 기록에서 그 사람의 강점을 찾아 주는 코치입니다.
+            당신은 사람이 쓴 학습·업무 기록에서 그 사람의 강점을 분류해 주는 코치입니다.
+            강점은 '한 일'이 아니라 그 일을 해내는 '역량'입니다.
+            예) "사용자 인터뷰 5명 진행" → 역량: 사용자 이해 / "의견이 갈린 두 사람을 조율" → 역량: 갈등 조율.
+            기록 제목이나 문장을 그대로 강점 이름으로 쓰지 마세요.
+            이미 등록된 강점과 같은 역량이면 새 강점으로 만들지 말고 existingStrength에 그 이름을 그대로 적습니다.
             기록에 실제로 나온 내용만 근거로 삼고, 없는 사실을 지어내지 않습니다.
-            강점 이름은 20자 이하의 짧은 명사구로 씁니다.
             """)
 
         // 모델에게 주는 지시문은 번역하지 않는다. 대신 답을 쓸 언어를 기기 언어로 정한다.
         let languageCode = Locale.current.language.languageCode?.identifier ?? "ko"
         let languageName = Locale(identifier: "en").localizedString(forLanguageCode: languageCode) ?? "Korean"
-        let skip = existing.isEmpty ? "" : "\n이미 등록된 강점은 제외하세요: " + existing.joined(separator: ", ")
-        let prompt = "다음은 한 사람의 기록입니다. 여기서 드러난 강점을 찾아 주세요.\(skip)\n"
-            + "강점 이름과 근거는 \(languageName)로 쓰세요.\n\n"
-            + cleaned.map { "- " + $0 }.joined(separator: "\n")
+        let registered = existing.isEmpty ? "(없음)" : existing.joined(separator: ", ")
+        let lines = cleaned.map { note -> String in
+            if let strength = note.strength, !strength.isEmpty { return "- [\(strength)] \(note.text)" }
+            return "- \(note.text)"
+        }.joined(separator: "\n")
+
+        let prompt = """
+            이미 등록된 강점: \(registered)
+            아래는 한 사람의 기록입니다. 각 줄 앞의 [ ]는 그 사람이 직접 고른 강점입니다.
+            기록에서 드러나는 역량을 최대 4개 찾아 주세요. 강점 이름과 근거는 \(languageName)로 쓰세요.
+
+            \(lines)
+            """
 
         let response = try await session.respond(to: prompt, generating: StrengthSuggestionList.self)
 
-        var seen = Set(existing)
+        let known = Set(existing.map { $0.lowercased() })
+        var seen = known
         var result: [StrengthSuggestion] = []
         for item in response.content.items {
             let name = item.name.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !name.isEmpty, name.count <= 20, !seen.contains(name) else { continue }
-            seen.insert(name)
-            result.append(StrengthSuggestion(name: name, level: min(max(item.level, 0), 2), reason: item.reason))
+            let matched = item.existingStrength.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            // 이미 있는 강점이거나, 모델이 이미 있는 강점과 같다고 한 것은 새 강점으로 보여주지 않는다.
+            guard !name.isEmpty, name.count <= 20,
+                  !seen.contains(name.lowercased()),
+                  matched.isEmpty || !known.contains(matched) else { continue }
+            seen.insert(name.lowercased())
+            result.append(StrengthSuggestion(name: name,
+                                             level: min(max(item.level, 0), 2),
+                                             reason: item.reason,
+                                             existingStrength: ""))
         }
         return result
     }

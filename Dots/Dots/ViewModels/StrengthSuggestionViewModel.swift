@@ -26,7 +26,10 @@ final class StrengthSuggestionViewModel: ObservableObject {
         insights = []
         addedNames = []
 
-        let notes = model.myNotes.compactMap { $0.content }
+        let notes = model.myNotes.compactMap { note -> StrengthSuggestionService.NoteInput? in
+            guard let content = note.content else { return nil }
+            return .init(strength: note.relatedStrength?.ownStrength?.strengthName, text: content)
+        }
         let existing = model.myStrength.compactMap { $0.ownStrength?.strengthName }
 
         do {
