@@ -187,6 +187,64 @@
         }
       }
     },
+    "%lld명을 가져왔고, 이미 저장된 %lld명은 건너뛰었어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Imported %#@imported@. Skipped %#@skipped@ already saved."
+          },
+          "substitutions" : {
+            "imported" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg contact"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg contacts"
+                    }
+                  }
+                }
+              }
+            },
+            "skipped" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg contact"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg contacts"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld명을 가져왔고, 이미 저장된 %2$lld명은 건너뛰었어요."
+          }
+        }
+      }
+    },
     "+%lld" : {
       "localizations" : {
         "en" : {
@@ -409,6 +467,36 @@
         }
       }
     },
+    "가져오기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Import"
+          }
+        }
+      }
+    },
+    "가져오기를 마쳤어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Import Complete"
+          }
+        }
+      }
+    },
+    "가져오는 중" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importing…"
+          }
+        }
+      }
+    },
     "가져올 수 있는 연락처가 없어요." : {
       "localizations" : {
         "en" : {
@@ -445,6 +533,26 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Strength Level"
+          }
+        }
+      }
+    },
+    "강점 버블로 돌아가기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Back to strength bubbles"
+          }
+        }
+      }
+    },
+    "강점 붙이며 추가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add with Strengths"
           }
         }
       }
@@ -1098,6 +1206,28 @@
         }
       }
     },
+    "선택한 %lld명 가져오기" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Import %lld Contact"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Import %lld Contacts"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "선택한 강점" : {
       "localizations" : {
         "en" : {
@@ -1185,6 +1315,28 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Contact Info"
+          }
+        }
+      }
+    },
+    "연락처 %lld명을 가져올까요?" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Import %lld contact?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Import %lld contacts?"
+                }
+              }
+            }
           }
         }
       }
@@ -1371,6 +1523,16 @@
         }
       }
     },
+    "이미 저장된 인맥은 건너뛰어요. 가져온 인맥의 강점은 나중에 인맥 상세에서 붙일 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Connections you’ve already saved are skipped. You can add strengths to imported connections later in each connection’s details."
+          }
+        }
+      }
+    },
     "인맥" : {
       "localizations" : {
         "en" : {
@@ -1528,6 +1690,48 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Apply"
+          }
+        }
+      }
+    },
+    "전체 %lld명 가져오기" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Import %lld Contact"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Import All %lld Contacts"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "전체 선택" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Select All"
+          }
+        }
+      }
+    },
+    "전체 선택 해제" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Deselect All"
           }
         }
       }
@@ -1720,6 +1924,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Filter"
+          }
+        }
+      }
+    },
+    "확인" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "OK"
           }
         }
       }

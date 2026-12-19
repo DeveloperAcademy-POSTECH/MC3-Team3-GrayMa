@@ -26,13 +26,64 @@ final class ContactPickerViewModel: ObservableObject {
     @Published private(set) var contacts: [ContactSummary] = []
     @Published private(set) var isLoading = false
     @Published var searchText = ""
+    @Published private(set) var selectedIDs: Set<String> = []
+    @Published private(set) var isImporting = false
+    @Published var importSummary: ConnectionImportSummary?
 
     private let store = CNContactStore()
+    private let contactsService = ContactsService()
 
     var filteredContacts: [ContactSummary] {
         let keyword = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !keyword.isEmpty else { return contacts }
         return contacts.filter { $0.name.localizedCaseInsensitiveContains(keyword) }
+    }
+
+    // MARK: - 선택
+
+    var selectedCount: Int { selectedIDs.count }
+
+    /// 검색 중이면 보이는 사람만 기준으로 전체 선택 여부를 본다.
+    var areAllVisibleSelected: Bool {
+        let visible = filteredContacts
+        return !visible.isEmpty && visible.allSatisfy { selectedIDs.contains($0.id) }
+    }
+
+    func isSelected(_ id: String) -> Bool { selectedIDs.contains(id) }
+
+    func toggle(_ id: String) {
+        if selectedIDs.contains(id) { selectedIDs.remove(id) } else { selectedIDs.insert(id) }
+    }
+
+    func toggleAllVisible() {
+        let visibleIDs = Set(filteredContacts.map(\.id))
+        if areAllVisibleSelected {
+            selectedIDs.subtract(visibleIDs)
+        } else {
+            selectedIDs.formUnion(visibleIDs)
+        }
+    }
+
+    /// 한 명만 골랐을 때 인맥 추가 화면으로 넘길 연락처 ID.
+    var singleSelectedID: String? {
+        selectedIDs.count == 1 ? selectedIDs.first : nil
+    }
+
+    /// 고른 사람(없으면 보이는 전체)을 한꺼번에 인맥으로 저장한다.
+    func importSelected(into store: DotsStore) async {
+        let ids = selectedIDs.isEmpty ? contacts.map(\.id) : Array(selectedIDs)
+        guard !ids.isEmpty else { return }
+
+        isImporting = true
+        defer { isImporting = false }
+
+        let service = contactsService
+        let details = await Task.detached(priority: .userInitiated) {
+            service.details(forIdentifiers: ids)
+        }.value
+
+        importSummary = store.importConnections(details)
+        selectedIDs = []
     }
 
     /// 처음 열릴 때: 아직 정하지 않았으면 권한을 묻고, 그다음 목록을 불러온다.
@@ -72,6 +123,7 @@ final class ContactPickerViewModel: ObservableObject {
         }.value
 
         contacts = loaded
+        selectedIDs.formIntersection(Set(loaded.map(\.id)))
     }
 
     private static func currentAccess() -> Access {
