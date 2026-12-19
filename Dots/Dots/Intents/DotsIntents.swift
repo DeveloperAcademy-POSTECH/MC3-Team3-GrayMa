@@ -1,0 +1,113 @@
+//
+//  DotsIntents.swift
+//  Dots
+//
+//  Siri가 도구로 호출할 수 있는 동작들.
+//  @AppIntent(.tool)은 Siri AI Developer Preview(iOS 27.3 이상)에서만 쓸 수 있어서
+//  인텐트 전체를 iOS 27.3 이상으로 제한한다.
+//
+
+import AppIntents
+
+// MARK: - 읽기
+
+@available(iOS 27.3, *)
+@AppIntent(.tool)
+struct FindConnectionsByStrengthIntent: AppIntent {
+    static let title: LocalizedStringResource = "강점으로 인맥 찾기"
+    static let description = IntentDescription("특정 강점을 가진 인맥을 찾아 이름, 회사, 직무를 알려줍니다.")
+
+    @Parameter(title: LocalizedStringResource("intent.parameter.strength", defaultValue: "강점", comment: "Title of a Siri parameter that holds one strength name."), description: "찾을 강점의 이름. 예: 디자인 시스템")
+    var strength: String
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<[ConnectionAppEntity]> & ProvidesDialog {
+        let found = DotsIntentStore.connections(withStrength: strength)
+        if found.isEmpty {
+            return .result(value: [], dialog: "\(strength) 강점을 가진 인맥이 없어요.")
+        }
+        // 목록 이음말(쉼표, "그리고")은 언어마다 달라서 시스템 목록 형식을 쓴다.
+        let names = found.prefix(5).map(\.name).formatted(.list(type: .and))
+        return .result(value: found, dialog: "\(strength) 강점을 가진 인맥은 \(names)이에요.")
+    }
+}
+
+@available(iOS 27.3, *)
+@AppIntent(.tool)
+struct CommonStrengthsIntent: AppIntent {
+    static let title: LocalizedStringResource = "인맥과 공통 강점 보기"
+    static let description = IntentDescription("내 강점과 선택한 인맥의 강점 중 겹치는 것을 알려줍니다.")
+
+    @Parameter(title: "인맥", description: "공통 강점을 비교할 인맥")
+    var connection: ConnectionAppEntity
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<[String]> & ProvidesDialog {
+        let mine = Set(DotsIntentStore.myStrengthNames())
+        let common = connection.strengths.filter { mine.contains($0) }
+        if common.isEmpty {
+            return .result(value: [], dialog: "\(connection.name)님과 겹치는 강점은 아직 없어요.")
+        }
+        return .result(
+            value: common,
+            dialog: "\(connection.name)님과 겹치는 강점은 \(common.formatted(.list(type: .and)))이에요."
+        )
+    }
+}
+
+// MARK: - 쓰기 (실행 전에 항상 확인을 받는다)
+
+@available(iOS 27.3, *)
+@AppIntent(.tool)
+struct AddConnectionNoteIntent: AppIntent {
+    static let title: LocalizedStringResource = "인맥에 기록 추가"
+    static let description = IntentDescription("선택한 인맥에 대한 기록을 한 줄 추가합니다.")
+
+    @Parameter(title: "인맥", description: "기록을 남길 인맥")
+    var connection: ConnectionAppEntity
+
+    @Parameter(title: LocalizedStringResource("intent.parameter.note", defaultValue: "기록", comment: "Title of a Siri parameter that holds the text of one note."), description: "남길 내용. 예: 커피챗에서 햅틱 직무 준비 조언을 들음")
+    var note: String
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        try await requestConfirmation(
+            actionName: .add,
+            dialog: "\(connection.name)님에게 \"\(note)\" 기록을 추가할까요?"
+        )
+        guard DotsIntentStore.addNote(to: connection.id, text: note) else {
+            return .result(dialog: "기록을 추가하지 못했어요.")
+        }
+        return .result(dialog: "\(connection.name)님에게 기록을 추가했어요.")
+    }
+}
+
+@available(iOS 27.3, *)
+@AppIntent(.tool)
+struct AddMyStrengthIntent: AppIntent {
+    static let title: LocalizedStringResource = "내 강점 추가"
+    static let description = IntentDescription(
+        "내 강점을 추가하거나 레벨을 바꿉니다. 근거가 있으면 그 강점의 기록으로 남기고, 강점 버블에 반영됩니다."
+    )
+
+    @Parameter(title: LocalizedStringResource("intent.parameter.strength", defaultValue: "강점", comment: "Title of a Siri parameter that holds one strength name."), description: "강점 이름. 20자 이하의 짧은 명사구. 예: 프로토타이핑")
+    var strength: String
+
+    @Parameter(title: "레벨", description: "강점 수준. 약함, 보통, 강함 중 하나", default: .moderate)
+    var level: StrengthLevelOption
+
+    @Parameter(title: "근거", description: "이 강점이라고 판단한 이유를 한두 문장으로. 없으면 비워둡니다.")
+    var evidence: String?
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        try await requestConfirmation(
+            actionName: .add,
+            dialog: "내 강점에 \"\(strength)\"을(를) 추가할까요?"
+        )
+        guard DotsIntentStore.addMyStrength(name: strength, level: level, evidence: evidence) else {
+            return .result(dialog: "강점을 추가하지 못했어요. 이름은 20자 이하여야 해요.")
+        }
+        return .result(dialog: "\"\(strength)\" 강점을 추가했어요. 버블에서 확인해 보세요.")
+    }
+}

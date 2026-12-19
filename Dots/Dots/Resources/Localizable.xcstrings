@@ -1,0 +1,1749 @@
+{
+  "sourceLanguage" : "ko",
+  "strings" : {
+    "\"%@\" 강점을 추가했어요. 버블에서 확인해 보세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Added “%@” to your strengths. Take a look in the bubbles."
+          }
+        }
+      }
+    },
+    "“%@” 추가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add “%@”"
+          }
+        }
+      }
+    },
+    "[Siri가 알려줌] %@" : {
+      "comment" : "Saved note text. The placeholder is the reason Siri gave for the strength.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "[From Siri] %@"
+          }
+        }
+      }
+    },
+    "[기록에서 찾음] %@" : {
+      "comment" : "Saved note text. The placeholder is the reason the strength was found in the notes.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "[Found in your notes] %@"
+          }
+        }
+      }
+    },
+    "%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
+    "%@ 강점을 가진 인맥은 %@이에요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Connections with %1$@ as a strength: %2$@."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ 강점을 가진 인맥은 %2$@이에요."
+          }
+        }
+      }
+    },
+    "%@ 강점을 가진 인맥이 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "None of your connections have %@ as a strength."
+          }
+        }
+      }
+    },
+    "%@ 님과 관련된 기록이 모두 삭제돼요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "All notes about %@ will be deleted."
+          }
+        }
+      }
+    },
+    "%@ 지우기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Remove %@"
+          }
+        }
+      }
+    },
+    "%@, 공통 강점" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@, shared strength"
+          }
+        }
+      }
+    },
+    "%@님과 겹치는 강점은 %@이에요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Strengths you share with %1$@: %2$@."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@님과 겹치는 강점은 %2$@이에요."
+          }
+        }
+      }
+    },
+    "%@님과 겹치는 강점은 아직 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You don’t share any strengths with %@ yet."
+          }
+        }
+      }
+    },
+    "%@님에게 \"%@\" 기록을 추가할까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add “%2$@” as a note about %1$@?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@님에게 \"%2$@\" 기록을 추가할까요?"
+          }
+        }
+      }
+    },
+    "%@님에게 기록을 추가했어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Added a note about %@."
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld"
+          }
+        }
+      }
+    },
+    "%lld/%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld/%2$lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "+%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "+%lld"
+          }
+        }
+      }
+    },
+    "010-0000-0000" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Phone number"
+          }
+        }
+      }
+    },
+    "contact.action.call" : {
+      "comment" : "Short label under the round button that starts a phone call.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Call"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "전화"
+          }
+        }
+      }
+    },
+    "contact.action.link" : {
+      "comment" : "Short label under the round button that opens the person's LinkedIn link.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LinkedIn"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "링크"
+          }
+        }
+      }
+    },
+    "contact.action.mail" : {
+      "comment" : "Short label under the round button that writes an email.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mail"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "메일"
+          }
+        }
+      }
+    },
+    "contact.action.message" : {
+      "comment" : "Short label under the round button that starts a text message.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Message"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "메시지"
+          }
+        }
+      }
+    },
+    "filter.company" : {
+      "comment" : "Filter picker label: one company.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Company"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "회사"
+          }
+        }
+      }
+    },
+    "filter.job" : {
+      "comment" : "Filter picker label: one job title.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Job Title"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "직무"
+          }
+        }
+      }
+    },
+    "filter.strength" : {
+      "comment" : "Filter picker label: one strength.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Strength"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "강점"
+          }
+        }
+      }
+    },
+    "intent.parameter.note" : {
+      "comment" : "Title of a Siri parameter that holds the text of one note.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Note"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "기록"
+          }
+        }
+      }
+    },
+    "intent.parameter.strength" : {
+      "comment" : "Title of a Siri parameter that holds one strength name.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Strength"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "강점"
+          }
+        }
+      }
+    },
+    "LinkedIn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LinkedIn"
+          }
+        }
+      }
+    },
+    "linkedin.com/in/…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "linkedin.com/in/…"
+          }
+        }
+      }
+    },
+    "name@example.com" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "name@example.com"
+          }
+        }
+      }
+    },
+    "가장 강한 강점: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Top strengths: %@"
+          }
+        }
+      }
+    },
+    "가져올 수 있는 연락처가 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No contacts to add."
+          }
+        }
+      }
+    },
+    "강점" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Strengths"
+          }
+        }
+      }
+    },
+    "강점 검색 또는 새로 입력" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Search or add a strength"
+          }
+        }
+      }
+    },
+    "강점 레벨" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Strength Level"
+          }
+        }
+      }
+    },
+    "강점 선택" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Select Strengths"
+          }
+        }
+      }
+    },
+    "강점 수준. 약함, 보통, 강함 중 하나" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "How strong the strength is: Developing, Solid, or Strong."
+          }
+        }
+      }
+    },
+    "강점 이름" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Strength Name"
+          }
+        }
+      }
+    },
+    "강점 이름. 20자 이하의 짧은 명사구. 예: 프로토타이핑" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The name of the strength, as a short phrase of 20 characters or fewer. For example: Prototyping"
+          }
+        }
+      }
+    },
+    "강점 추가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add Strength"
+          }
+        }
+      }
+    },
+    "강점 편집" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Edit Strengths"
+          }
+        }
+      }
+    },
+    "강점과 강점 기록이 모두 삭제돼요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "This deletes the strength and all of its notes."
+          }
+        }
+      }
+    },
+    "강점으로 인맥 찾기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Find Connections by Strength"
+          }
+        }
+      }
+    },
+    "강점은 6개까지 고를 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You can select up to six strengths."
+          }
+        }
+      }
+    },
+    "강점은 6개까지 저장할 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You can save up to six strengths."
+          }
+        }
+      }
+    },
+    "강점을 선택하세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Select a Strength"
+          }
+        }
+      }
+    },
+    "강점을 추가하지 못했어요. 이름은 20자 이하여야 해요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Couldn’t add the strength. The name must be 20 characters or fewer."
+          }
+        }
+      }
+    },
+    "강점을 하나 이상 선택해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Select at least one strength."
+          }
+        }
+      }
+    },
+    "강조된 강점이 나와 같은 강점이에요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Highlighted strengths are ones you share."
+          }
+        }
+      }
+    },
+    "강함" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Strong"
+          }
+        }
+      }
+    },
+    "같은 강점을 가진 인맥" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Connections With This Strength"
+          }
+        }
+      }
+    },
+    "검색 결과가 없어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No Results"
+          }
+        }
+      }
+    },
+    "검색 결과가 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No results."
+          }
+        }
+      }
+    },
+    "계속 쓰기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Keep Writing"
+          }
+        }
+      }
+    },
+    "고른 조건을 모두 만족하는 인맥만 보여줘요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Shows only connections that match all the selected filters."
+          }
+        }
+      }
+    },
+    "공통 강점을 비교할 인맥" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The connection to compare shared strengths with."
+          }
+        }
+      }
+    },
+    "근거" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reason"
+          }
+        }
+      }
+    },
+    "기록" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notes"
+          }
+        }
+      }
+    },
+    "기록 %lld개" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld note"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld notes"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "No notes"
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "기록 %lld개"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "기록 %lld개"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "기록 추가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add Note"
+          }
+        }
+      }
+    },
+    "기록에서 강점 찾기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Find Strengths in Notes"
+          }
+        }
+      }
+    },
+    "기록에서 찾은 강점" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Strengths in Your Notes"
+          }
+        }
+      }
+    },
+    "기록을 남길 인맥" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The connection to add the note to."
+          }
+        }
+      }
+    },
+    "기록을 읽고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reading your notes…"
+          }
+        }
+      }
+    },
+    "기록을 추가하지 못했어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Couldn’t add the note."
+          }
+        }
+      }
+    },
+    "나와 공통인 강점 표시" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Highlight Shared Strengths"
+          }
+        }
+      }
+    },
+    "남길 내용. 예: 커피챗에서 햅틱 직무 준비 조언을 들음" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "What to write down. For example: Got advice on preparing for a haptics role over a coffee chat"
+          }
+        }
+      }
+    },
+    "내 강점" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "My Strengths"
+          }
+        }
+      }
+    },
+    "내 강점 추가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add My Strength"
+          }
+        }
+      }
+    },
+    "내 강점과 선택한 인맥의 강점 중 겹치는 것을 알려줍니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Shows the strengths you share with the chosen connection."
+          }
+        }
+      }
+    },
+    "내 강점에 \"%@\"을(를) 추가할까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add “%@” to My Strengths?"
+          }
+        }
+      }
+    },
+    "내 강점을 추가하거나 레벨을 바꿉니다. 근거가 있으면 그 강점의 기록으로 남기고, 강점 버블에 반영됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adds one of your strengths or changes its level. Any reason you give is saved as a note for that strength, and the change appears in your strength bubbles."
+          }
+        }
+      }
+    },
+    "내 기록은 이 기기 안에서만 읽어요. 밖으로 나가지 않아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your notes are read only on this device. They never leave it."
+          }
+        }
+      }
+    },
+    "다른 이름이나 필터로 찾아보세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Try a different name or filter."
+          }
+        }
+      }
+    },
+    "다시 해보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Try Again"
+          }
+        }
+      }
+    },
+    "다음" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Next"
+          }
+        }
+      }
+    },
+    "닫기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "등록된 강점이 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No strengths added yet."
+          }
+        }
+      }
+    },
+    "레벨" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Level"
+          }
+        }
+      }
+    },
+    "레벨 변경" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Change Level"
+          }
+        }
+      }
+    },
+    "레벨 선택" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Choose a Level"
+          }
+        }
+      }
+    },
+    "링크" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Link"
+          }
+        }
+      }
+    },
+    "링크 주소를 다시 확인해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Check the link and try again."
+          }
+        }
+      }
+    },
+    "메시지" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Message"
+          }
+        }
+      }
+    },
+    "메일" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mail"
+          }
+        }
+      }
+    },
+    "모두" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Any"
+          }
+        }
+      }
+    },
+    "목록에서 강점을 고르면 기록과 같은 강점을 가진 인맥을 볼 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Select a strength in the list to see its notes and the connections who share it."
+          }
+        }
+      }
+    },
+    "목록에서 인맥을 고르면 강점과 기록을 볼 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Select a connection in the list to see their strengths and notes."
+          }
+        }
+      }
+    },
+    "보통" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Solid"
+          }
+        }
+      }
+    },
+    "삭제" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "상대 기록" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notes About Them"
+          }
+        }
+      }
+    },
+    "상대에 대해 남기고 싶은 점을 자유롭게 기록해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Write anything you want to remember about them."
+          }
+        }
+      }
+    },
+    "새 기록" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "New Note"
+          }
+        }
+      }
+    },
+    "새 인맥" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "New Connection"
+          }
+        }
+      }
+    },
+    "새로 입력하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enter Manually"
+          }
+        }
+      }
+    },
+    "새로 찾은 강점이 없어요. 기록이 더 쌓이면 다시 열어 보세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No new strengths found. Check back after you’ve added more notes."
+          }
+        }
+      }
+    },
+    "선택한 강점" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Selected Strengths"
+          }
+        }
+      }
+    },
+    "선택한 인맥에 대한 기록을 한 줄 추가합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adds a short note about the selected connection."
+          }
+        }
+      }
+    },
+    "설정에서 Apple Intelligence를 켜 주세요." : {
+      "comment" : "Apple Intelligence is turned off in Settings.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Turn on Apple Intelligence in Settings."
+          }
+        }
+      }
+    },
+    "설정에서 켜기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Turn On in Settings"
+          }
+        }
+      }
+    },
+    "아직 겹치는 강점이 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No shared strengths yet."
+          }
+        }
+      }
+    },
+    "약함" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Developing"
+          }
+        }
+      }
+    },
+    "어떤 것을 배웠나요? 자유롭게 기록해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "What did you learn? Write anything you like."
+          }
+        }
+      }
+    },
+    "어제" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Yesterday"
+          }
+        }
+      }
+    },
+    "연락처" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Contact Info"
+          }
+        }
+      }
+    },
+    "연락처 더 선택하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Select More Contacts"
+          }
+        }
+      }
+    },
+    "연락처 접근이 꺼져 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Access to Contacts is turned off."
+          }
+        }
+      }
+    },
+    "연락처에서 가져오기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Import from Contacts"
+          }
+        }
+      }
+    },
+    "예) 디자인 시스템" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "For example, design systems"
+          }
+        }
+      }
+    },
+    "예) 프로덕트 디자이너" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "For example, product designer"
+          }
+        }
+      }
+    },
+    "오른쪽 위의 추가 버튼으로 첫 인맥을 저장해 보세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Use the Add button to save your first connection."
+          }
+        }
+      }
+    },
+    "완료" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "이 강점을 삭제할까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Delete This Strength?"
+          }
+        }
+      }
+    },
+    "이 강점이라고 판단한 이유를 한두 문장으로. 없으면 비워둡니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Why this is a strength, in one or two sentences. Leave it empty if there isn’t a reason."
+          }
+        }
+      }
+    },
+    "이 기기에서는 쓸 수 없어요." : {
+      "comment" : "The device cannot run the on-device model.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "This isn’t available on this device."
+          }
+        }
+      }
+    },
+    "이름" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "이름 검색" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Search Names"
+          }
+        }
+      }
+    },
+    "이름은 %lld자 이하로 입력해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enter a name of %lld characters or fewer."
+          }
+        }
+      }
+    },
+    "이름은 30자 이하로 입력해 주세요." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enter a name of 30 characters or fewer."
+          }
+        }
+      }
+    },
+    "이름을 입력해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enter a name."
+          }
+        }
+      }
+    },
+    "이메일" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Email"
+          }
+        }
+      }
+    },
+    "이메일 주소를 다시 확인해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Check the email address."
+          }
+        }
+      }
+    },
+    "이미 내 강점에 있는 이름이에요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "This name is already in My Strengths."
+          }
+        }
+      }
+    },
+    "인맥" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Connection"
+          }
+        }
+      }
+    },
+    "인맥 관리" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Connections"
+          }
+        }
+      }
+    },
+    "인맥 추가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add Connection"
+          }
+        }
+      }
+    },
+    "인맥 편집" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Edit Connection"
+          }
+        }
+      }
+    },
+    "인맥과 공통 강점 보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Show Shared Strengths with a Connection"
+          }
+        }
+      }
+    },
+    "인맥에 기록 추가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add Note to a Connection"
+          }
+        }
+      }
+    },
+    "인맥을 삭제할까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Delete This Connection?"
+          }
+        }
+      }
+    },
+    "인맥을 선택하세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Select a Connection"
+          }
+        }
+      }
+    },
+    "읽을 기록이 아직 없어요. 강점에 기록을 먼저 남겨 보세요." : {
+      "comment" : "Shown when the person has no notes to read strengths from.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You don’t have any notes yet. Add a note to one of your strengths first."
+          }
+        }
+      }
+    },
+    "작성 중인 내용을 저장하지 않고 닫을까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Close without saving what you’ve written?"
+          }
+        }
+      }
+    },
+    "저장" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "저장된 강점" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Saved Strengths"
+          }
+        }
+      }
+    },
+    "저장된 기록이 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No notes yet."
+          }
+        }
+      }
+    },
+    "저장된 인맥이 없어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No Connections Yet"
+          }
+        }
+      }
+    },
+    "저장하지 않고 닫기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Close Without Saving"
+          }
+        }
+      }
+    },
+    "적용" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apply"
+          }
+        }
+      }
+    },
+    "전화" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Phone"
+          }
+        }
+      }
+    },
+    "전화번호를 다시 확인해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Check the phone number and try again."
+          }
+        }
+      }
+    },
+    "제목 없음" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Untitled"
+          }
+        }
+      }
+    },
+    "조건 모두 지우기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Clear All Filters"
+          }
+        }
+      }
+    },
+    "준비하는 중이에요. 잠시 뒤에 다시 열어 주세요." : {
+      "comment" : "The on-device model is still downloading or preparing.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "This is still getting ready. Open it again in a moment."
+          }
+        }
+      }
+    },
+    "지금은 기록에서 강점을 찾을 수 없어요." : {
+      "comment" : "Generic reason the strength finder is unavailable.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Finding strengths in your notes isn’t available right now."
+          }
+        }
+      }
+    },
+    "직무" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Job Title"
+          }
+        }
+      }
+    },
+    "직무를 입력해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enter a job title."
+          }
+        }
+      }
+    },
+    "찾을 강점의 이름. 예: 디자인 시스템" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The name of the strength to look for, such as “design systems.”"
+          }
+        }
+      }
+    },
+    "첫 강점을 추가해 보세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add Your First Strength"
+          }
+        }
+      }
+    },
+    "추가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add"
+          }
+        }
+      }
+    },
+    "추가됨" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Added"
+          }
+        }
+      }
+    },
+    "취소" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "특정 강점을 가진 인맥을 찾아 이름, 회사, 직무를 알려줍니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Finds connections with a certain strength and shows their names, companies, and job titles."
+          }
+        }
+      }
+    },
+    "편집" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Edit"
+          }
+        }
+      }
+    },
+    "프로필 이미지" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Profile Picture"
+          }
+        }
+      }
+    },
+    "프로필 이미지 %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Profile Picture %lld"
+          }
+        }
+      }
+    },
+    "필수" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Required"
+          }
+        }
+      }
+    },
+    "필터" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Filter"
+          }
+        }
+      }
+    },
+    "회사" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Company"
+          }
+        }
+      }
+    },
+    "회사 이름" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Company Name"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}
