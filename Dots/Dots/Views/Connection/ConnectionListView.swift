@@ -112,13 +112,33 @@ struct ConnectionListPane: View {
                     } label: {
                         Label("새로 입력하기", systemImage: "square.and.pencil")
                     }
+                    if #available(iOS 26.0, *), !dotsStore.connectionsWithoutStrengths.isEmpty {
+                        Divider()
+                        Button {
+                            viewModel.isClassifying = true
+                        } label: {
+                            Label("강점 자동 분류", systemImage: "sparkles")
+                        }
+                    }
                 } label: {
                     Label("인맥 추가", systemImage: "plus")
                 }
             }
         }
-        .sheet(isPresented: $isPickingContact) {
-            ContactPickerView()
+        .sheet(isPresented: $isPickingContact, onDismiss: {
+            if viewModel.shouldClassifyAfterImport {
+                viewModel.shouldClassifyAfterImport = false
+                viewModel.isClassifying = true
+            }
+        }) {
+            ContactPickerView { wantsClassification in
+                viewModel.shouldClassifyAfterImport = wantsClassification
+            }
+        }
+        .sheet(isPresented: $viewModel.isClassifying) {
+            if #available(iOS 26.0, *) {
+                ConnectionClassificationView()
+            }
         }
         .sheet(isPresented: $isAddingConnection) {
             NavigationStack { AddConnectionView() }

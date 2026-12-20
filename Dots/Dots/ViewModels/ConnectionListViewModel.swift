@@ -13,6 +13,9 @@ final class ConnectionListViewModel: ObservableObject {
     @Published var selection: NSManagedObjectID?
     @Published var searchText = ""
     @Published var isShowingFilter = false
+    @Published var isClassifying = false
+    /// 가져오기를 마치고 "강점 자동 분류"를 골랐을 때, 가져오기 시트가 닫힌 뒤에 분류 시트를 연다.
+    var shouldClassifyAfterImport = false
     @Published var isFilterApplied = false
     @Published var personPendingDeletion: NetworkingPersonEntity?
     @Published private(set) var recentSearches: [String] = []

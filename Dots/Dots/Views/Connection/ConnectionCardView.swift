@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ConnectionCardView: View {
-    let entity: NetworkingPersonEntity
+    @ObservedObject var entity: NetworkingPersonEntity
 
     static let visibleStrengthCount = 2
 

@@ -80,6 +80,34 @@ struct ConnectionQuery: EntityStringQuery {
     }
 }
 
+/// Siri가 인맥 한 명에게 정해 준 강점 묶음. 메일 같은 원문은 담지 않고, 이름과 강점 이름만 받는다.
+@available(iOS 27.3, *)
+struct ConnectionStrengthAssignment: TransientAppEntity {
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "인맥별 강점")
+
+    @Property(title: "인맥 번호", description: "강점 없는 인맥 목록에서 받은 인맥 번호(id)를 그대로 넣습니다.")
+    var connectionID: String
+
+    @Property(title: "인맥 이름")
+    var connectionName: String
+
+    @Property(title: "강점", description: "그 인맥에게 붙일 강점 이름들. 각각 20자 이하의 짧은 명사구, 최대 6개.")
+    var strengths: [String]
+
+    var displayRepresentation: DisplayRepresentation {
+        DisplayRepresentation(title: "\(connectionName)", subtitle: "\(strengths.formatted(.list(type: .and)))")
+    }
+
+    init() {
+        connectionID = ""
+        connectionName = ""
+        strengths = []
+    }
+}
+
+@available(iOS 27.3, *)
+extension ConnectionStrengthAssignment: GenerableEntity {}
+
 enum StrengthLevelOption: String, AppEnum {
     case weak
     case moderate
@@ -119,6 +147,21 @@ enum DotsIntentStore {
         return connections().filter { entity in
             entity.strengths.contains { $0.localizedCaseInsensitiveContains(keyword) }
         }
+    }
+
+    /// 강점이 하나도 없는 인맥. Siri가 이 목록을 보고 한 명씩 강점을 정한다.
+    static func connectionsWithoutStrengths() -> [ConnectionAppEntity] {
+        DotsStore().connectionsWithoutStrengths.compactMap { ConnectionAppEntity(person: $0) }
+    }
+
+    /// Siri가 정한 강점을 인맥들에 한꺼번에 붙인다. 이미 있는 강점은 그대로 두고 없는 것만 더한다.
+    @available(iOS 27.3, *)
+    static func applyStrengthAssignments(_ items: [ConnectionStrengthAssignment]) -> StrengthAssignmentSummary {
+        let assignments = items.compactMap { item -> StrengthAssignment? in
+            guard let id = UUID(uuidString: item.connectionID) else { return nil }
+            return StrengthAssignment(connectionID: id, strengths: item.strengths)
+        }
+        return DotsStore().applyStrengthAssignments(assignments)
     }
 
     static func myStrengthNames() -> [String] {

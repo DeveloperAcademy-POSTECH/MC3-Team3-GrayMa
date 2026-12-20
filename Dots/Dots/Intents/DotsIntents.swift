@@ -55,6 +55,25 @@ struct CommonStrengthsIntent: AppIntent {
     }
 }
 
+/// 강점 분류 흐름의 1단계. Siri가 이 목록을 받아서 인맥마다 강점을 정한 뒤 SetConnectionStrengthsIntent로 돌려준다.
+@available(iOS 27.3, *)
+@AppIntent(.tool)
+struct FindConnectionsWithoutStrengthsIntent: AppIntent {
+    static let title: LocalizedStringResource = "강점이 없는 인맥 찾기"
+    static let description = IntentDescription(
+        "아직 강점이 하나도 없는 인맥의 이름, 회사, 직무와 인맥 번호를 알려줍니다. 각 인맥의 강점을 정하려면 이 결과를 바탕으로 '인맥별 강점 정하기'를 부르세요."
+    )
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<[ConnectionAppEntity]> & ProvidesDialog {
+        let found = DotsIntentStore.connectionsWithoutStrengths()
+        if found.isEmpty {
+            return .result(value: [], dialog: "강점이 없는 인맥이 없어요.")
+        }
+        return .result(value: found, dialog: "강점이 없는 인맥이 \(found.count)명 있어요.")
+    }
+}
+
 // MARK: - 쓰기 (실행 전에 항상 확인을 받는다)
 
 @available(iOS 27.3, *)
@@ -109,5 +128,33 @@ struct AddMyStrengthIntent: AppIntent {
             return .result(dialog: "강점을 추가하지 못했어요. 이름은 20자 이하여야 해요.")
         }
         return .result(dialog: "\"\(strength)\" 강점을 추가했어요. 버블에서 확인해 보세요.")
+    }
+}
+
+/// 강점 분류 흐름의 2단계. Siri가 아는 그 사람과의 메일, 일정, 대화를 바탕으로 정한 강점을 여러 명분 한꺼번에 받는다.
+/// 메일 원문은 받지 않는다. 강점 이름만 저장한다.
+@available(iOS 27.3, *)
+@AppIntent(.tool)
+struct SetConnectionStrengthsIntent: AppIntent {
+    static let title: LocalizedStringResource = "인맥별 강점 정하기"
+    static let description = IntentDescription(
+        "인맥마다 그 사람의 강점을 정해서 저장합니다. Siri가 알고 있는 그 사람과의 메일, 일정, 대화 내용을 바탕으로 정하되, 원문은 옮기지 말고 강점 이름만 넘기세요. 이미 있는 강점은 그대로 두고 새 강점만 더합니다."
+    )
+
+    @Parameter(title: "인맥별 강점", description: "인맥 번호와 그 인맥에게 붙일 강점 이름들")
+    var assignments: [ConnectionStrengthAssignment]
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let count = assignments.count
+        try await requestConfirmation(
+            actionName: .add,
+            dialog: "\(count)명의 인맥에 강점을 붙일까요?"
+        )
+        let summary = DotsIntentStore.applyStrengthAssignments(assignments)
+        if summary.updatedConnections == 0 {
+            return .result(dialog: "새로 붙일 강점이 없었어요.")
+        }
+        return .result(dialog: "\(summary.updatedConnections)명에게 강점 \(summary.addedStrengths)개를 붙였어요.")
     }
 }

@@ -15,6 +15,9 @@ struct ContactPickerView: View {
     @Environment(\.openURL) private var openURL
     @StateObject private var viewModel = ContactPickerViewModel()
 
+    /// 가져오기를 마친 뒤 닫힐 때 부른다. true면 이어서 강점 자동 분류를 연다.
+    var onFinished: (Bool) -> Void = { _ in }
+
     @State private var isShowingForm = false
     @State private var isShowingAccessPicker = false
     @State private var isConfirmingImport = false
@@ -57,9 +60,21 @@ struct ContactPickerView: View {
                     Text("이미 저장된 인맥은 건너뛰어요. 가져온 인맥의 강점은 나중에 인맥 상세에서 붙일 수 있어요.")
                 }
                 .alert(item: $viewModel.importSummary) { summary in
-                    Alert(
+                    let message = Text("\(summary.imported)명을 가져왔고, 이미 저장된 \(summary.skipped)명은 건너뛰었어요.")
+                    if #available(iOS 26.0, *), summary.imported > 0 {
+                        return Alert(
+                            title: Text("가져오기를 마쳤어요"),
+                            message: message,
+                            primaryButton: .default(Text("강점 자동 분류")) {
+                                onFinished(true)
+                                dismiss()
+                            },
+                            secondaryButton: .cancel(Text("나중에")) { dismiss() }
+                        )
+                    }
+                    return Alert(
                         title: Text("가져오기를 마쳤어요"),
-                        message: Text("\(summary.imported)명을 가져왔고, 이미 저장된 \(summary.skipped)명은 건너뛰었어요."),
+                        message: message,
                         dismissButton: .default(Text("확인")) { dismiss() }
                     )
                 }
