@@ -22,6 +22,7 @@
         <attribute name="company" optional="YES" attributeType="String"/>
         <attribute name="contanctNum" optional="YES" attributeType="String"/>
         <attribute name="email" optional="YES" attributeType="String"/>
+        <attribute name="growthAreas" optional="YES" attributeType="String"/>
         <attribute name="job" optional="YES" attributeType="String"/>
         <attribute name="linkedIn" optional="YES" attributeType="String"/>
         <attribute name="name" optional="YES" attributeType="String"/>

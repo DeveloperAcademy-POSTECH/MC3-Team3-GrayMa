@@ -8,6 +8,7 @@
 
 import AppIntents
 import CoreData
+import CoreSpotlight
 
 struct ConnectionAppEntity: AppEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "인맥")
@@ -27,6 +28,9 @@ struct ConnectionAppEntity: AppEntity {
     @Property(title: "강점")
     var strengths: [String]
 
+    @Property(title: "보완할 점")
+    var growthAreas: [String]
+
     var displayRepresentation: DisplayRepresentation {
         let subtitle = [company, job].filter { !$0.isEmpty }.joined(separator: " · ")
         if subtitle.isEmpty {
@@ -35,12 +39,13 @@ struct ConnectionAppEntity: AppEntity {
         return DisplayRepresentation(title: "\(name)", subtitle: "\(subtitle)")
     }
 
-    init(id: UUID, name: String, company: String, job: String, strengths: [String]) {
+    init(id: UUID, name: String, company: String, job: String, strengths: [String], growthAreas: [String] = []) {
         self.id = id
         self.name = name
         self.company = company
         self.job = job
         self.strengths = strengths
+        self.growthAreas = growthAreas
     }
 
     /// peopleID가 없는 행은 Siri가 가리킬 수 없으므로 변환하지 않는다.
@@ -53,8 +58,21 @@ struct ConnectionAppEntity: AppEntity {
             name: person.name ?? "",
             company: person.company ?? "",
             job: person.job ?? "",
-            strengths: strengthNames.sorted()
+            strengths: strengthNames.sorted(),
+            growthAreas: person.growthAreaList
         )
+    }
+}
+
+/// Spotlight와 Siri가 인맥을 미리 알 수 있게 하는 색인 정보. 전화번호와 이메일은 넣지 않는다.
+@available(iOS 18.0, *)
+extension ConnectionAppEntity: IndexedEntity {
+    var attributeSet: CSSearchableItemAttributeSet {
+        let attributes = defaultAttributeSet
+        attributes.title = name
+        attributes.contentDescription = [company, job].filter { !$0.isEmpty }.joined(separator: " · ")
+        attributes.keywords = strengths
+        return attributes
     }
 }
 
@@ -162,6 +180,13 @@ enum DotsIntentStore {
             return StrengthAssignment(connectionID: id, strengths: item.strengths)
         }
         return DotsStore().applyStrengthAssignments(assignments)
+    }
+
+    /// 인맥 한 명의 강점과 보완할 점을 저장한다.
+    static func applyInsight(connectionID: UUID, strengths: [String], growthAreas: [String], evidence: String?) -> ConnectionInsightSummary {
+        DotsStore().applyInsight(
+            ConnectionInsight(connectionID: connectionID, strengths: strengths, growthAreas: growthAreas, evidence: evidence)
+        )
     }
 
     static func myStrengthNames() -> [String] {

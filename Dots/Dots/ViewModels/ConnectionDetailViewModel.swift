@@ -15,6 +15,8 @@ final class ConnectionDetailViewModel: ObservableObject {
     @Published var isPickingStrengths = false
     @Published var pickedStrengths: [String] = []
     @Published var noteBeingEdited: NetworkingNoteEntity?
+    @Published var isAddingGrowthArea = false
+    @Published var newGrowthArea = ""
 
     func strengths(of person: NetworkingPersonEntity) -> [String] {
         (person.strengthSet?.allObjects as? [StrengthEntity] ?? [])
@@ -25,6 +27,26 @@ final class ConnectionDetailViewModel: ObservableObject {
     func commonStrengths(of person: NetworkingPersonEntity, mine: [MyStrengthEntity]) -> Set<String> {
         let myNames = Set(mine.compactMap { $0.ownStrength?.strengthName })
         return Set(strengths(of: person)).intersection(myNames)
+    }
+
+    func growthAreas(of person: NetworkingPersonEntity) -> [String] {
+        person.growthAreaList
+    }
+
+    func canAddGrowthArea(to person: NetworkingPersonEntity) -> Bool {
+        person.growthAreaList.count < DotsStore.maxGrowthAreasPerConnection
+    }
+
+    func beginAddingGrowthArea() {
+        newGrowthArea = ""
+        isAddingGrowthArea = true
+    }
+
+    func saveNewGrowthArea(for person: NetworkingPersonEntity, in store: DotsStore) {
+        if store.addGrowthAreas([newGrowthArea], to: person) > 0 {
+            store.save()
+        }
+        newGrowthArea = ""
     }
 
     func sortedNotes(of person: NetworkingPersonEntity) -> [NetworkingNoteEntity] {

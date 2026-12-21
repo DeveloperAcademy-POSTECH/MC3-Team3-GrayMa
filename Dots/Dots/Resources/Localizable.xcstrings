@@ -22,7 +22,7 @@
       }
     },
     "[Siri가 알려줌] %@" : {
-      "comment" : "Saved note text. The placeholder is the reason Siri gave for the strength.",
+      "comment" : "Saved note text. The placeholder is the reason Siri gave for the strength.\nSaved note text. The placeholder is the reason Siri gave for the strengths and areas to improve.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -151,12 +151,44 @@
         }
       }
     },
+    "%@님에게 강점 %lld개, 보완할 점 %lld개를 저장했어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Saved for %1$@. Strengths: %2$lld. Areas to grow: %3$lld."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@님에게 강점 %2$lld개, 보완할 점 %3$lld개를 저장했어요."
+          }
+        }
+      }
+    },
     "%@님에게 기록을 추가했어요." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Added a note about %@."
+          }
+        }
+      }
+    },
+    "%@님의 강점 %lld개와 보완할 점 %lld개를 저장할까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Save strengths (%2$lld) and areas to grow (%3$lld) for %1$@?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@님의 강점 %2$lld개와 보완할 점 %3$lld개를 저장할까요?"
           }
         }
       }
@@ -441,6 +473,16 @@
         }
       }
     },
+    "30자 이하로 적어 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Keep it to 30 characters or fewer."
+          }
+        }
+      }
+    },
     "contact.action.call" : {
       "comment" : "Short label under the round button that starts a phone call.",
       "extractionState" : "extracted_with_value",
@@ -593,6 +635,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Strength"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "강점"
+          }
+        }
+      }
+    },
+    "intent.parameter.strengths" : {
+      "comment" : "Title of a Siri parameter that holds strength names.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Strengths"
           }
         },
         "ko" : {
@@ -1005,12 +1065,42 @@
         }
       }
     },
+    "그 사람의 강점. 각각 20자 이하의 짧은 명사구, 최대 6개." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The person’s strengths. Each is a short noun phrase of 20 characters or fewer. Up to 6."
+          }
+        }
+      }
+    },
+    "그 사람이 더 키우면 좋을 점. 각각 30자 이하의 부드러운 표현, 최대 4개. 확실한 근거가 있는 것만 넘기고, 없으면 비워둡니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Things the person could develop further. Each is a gently worded phrase of 30 characters or fewer. Up to 4. Pass only items with clear evidence; otherwise leave this empty."
+          }
+        }
+      }
+    },
     "그 인맥에게 붙일 강점 이름들. 각각 20자 이하의 짧은 명사구, 최대 6개." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "The strength names to add to that connection. Each is a short noun phrase of 20 characters or fewer, with a maximum of 6 names."
+          }
+        }
+      }
+    },
+    "그렇게 판단한 이유를 한두 문장으로. 메일이나 메시지 원문은 옮기지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The reason for these judgments, in one or two sentences. Don’t copy the original text of emails or messages."
           }
         }
       }
@@ -1281,6 +1371,16 @@
         }
       }
     },
+    "등록된 보완할 점이 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No areas to grow yet."
+          }
+        }
+      }
+    },
     "레벨" : {
       "localizations" : {
         "en" : {
@@ -1404,12 +1504,42 @@
         }
       }
     },
+    "보완할 점" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Areas to Grow"
+          }
+        }
+      }
+    },
+    "보완할 점 추가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add Area to Grow"
+          }
+        }
+      }
+    },
     "보통" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Solid"
+          }
+        }
+      }
+    },
+    "분석할 인맥. 이름으로 찾습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The connection to analyze. Look them up by name."
           }
         }
       }
@@ -1440,6 +1570,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Notes About Them"
+          }
+        }
+      }
+    },
+    "상대를 평가하려는 게 아니라, 함께 일할 때 도움이 될 점을 적어 두는 곳이에요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "This isn’t for judging anyone. It’s a place to note what can help when you work together."
           }
         }
       }
@@ -1490,6 +1630,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Enter Manually"
+          }
+        }
+      }
+    },
+    "새로 저장할 내용이 없었어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "There was nothing new to save."
           }
         }
       }
@@ -1697,6 +1847,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Import from Contacts"
+          }
+        }
+      }
+    },
+    "예: 일정 공유" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "For example, sharing schedules"
           }
         }
       }
@@ -1933,6 +2093,16 @@
         }
       }
     },
+    "인맥 한 명에 대해 강점과 보완할 점을 정해서 저장합니다. Siri가 알고 있는 그 사람과 주고받은 메일, 메시지, 사진 속 상황을 바탕으로 정하되, 원문은 옮기지 말고 짧은 이름과 근거 한두 문장만 넘기세요. 이미 있는 항목은 그대로 두고 새 항목만 더합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sets and saves strengths and areas to grow for one connection. Base them on the emails, messages, and situations in photos involving that person that Siri knows about, but don’t copy the original text. Pass only short names and one or two sentences of evidence. Existing items stay as they are, and only new items are added."
+          }
+        }
+      }
+    },
     "인맥과 공통 강점 보기" : {
       "localizations" : {
         "en" : {
@@ -2009,6 +2179,26 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Select a Connection"
+          }
+        }
+      }
+    },
+    "인맥을 찾지 못했어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Couldn’t find the connection."
+          }
+        }
+      }
+    },
+    "인맥의 강점과 보완할 점 정하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Set Strengths and Areas to Grow for a Connection"
           }
         }
       }

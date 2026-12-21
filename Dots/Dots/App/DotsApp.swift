@@ -20,6 +20,7 @@ struct DotsApp: App {
                 .environmentObject(dotsStore)
                 .environmentObject(filterViewModel)
                 .environmentObject(quickActionService)
+                .task { ConnectionSpotlightIndexer.shared.start() }
         }
     }
 }

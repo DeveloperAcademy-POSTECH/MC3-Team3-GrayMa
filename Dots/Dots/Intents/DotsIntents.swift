@@ -158,3 +158,47 @@ struct SetConnectionStrengthsIntent: AppIntent {
         return .result(dialog: "\(summary.updatedConnections)명에게 강점 \(summary.addedStrengths)개를 붙였어요.")
     }
 }
+
+/// 사람 한 명 기준 분석. Siri가 그 사람과 주고받은 메일, 메시지, 사진 속 상황을 바탕으로 정한 강점과 보완할 점을 받는다.
+/// 원문은 받지 않는다. 짧은 이름과 근거 한두 문장만 저장한다.
+@available(iOS 27.3, *)
+@AppIntent(.tool)
+struct SetConnectionInsightIntent: AppIntent {
+    static let title: LocalizedStringResource = "인맥의 강점과 보완할 점 정하기"
+    static let description = IntentDescription(
+        "인맥 한 명에 대해 강점과 보완할 점을 정해서 저장합니다. Siri가 알고 있는 그 사람과 주고받은 메일, 메시지, 사진 속 상황을 바탕으로 정하되, 원문은 옮기지 말고 짧은 이름과 근거 한두 문장만 넘기세요. 이미 있는 항목은 그대로 두고 새 항목만 더합니다."
+    )
+
+    @Parameter(title: "인맥", description: "분석할 인맥. 이름으로 찾습니다.")
+    var connection: ConnectionAppEntity
+
+    @Parameter(title: LocalizedStringResource("intent.parameter.strengths", defaultValue: "강점", comment: "Title of a Siri parameter that holds strength names."), description: "그 사람의 강점. 각각 20자 이하의 짧은 명사구, 최대 6개.")
+    var strengths: [String]
+
+    @Parameter(title: "보완할 점", description: "그 사람이 더 키우면 좋을 점. 각각 30자 이하의 부드러운 표현, 최대 4개. 확실한 근거가 있는 것만 넘기고, 없으면 비워둡니다.")
+    var growthAreas: [String]
+
+    @Parameter(title: "근거", description: "그렇게 판단한 이유를 한두 문장으로. 메일이나 메시지 원문은 옮기지 않습니다.")
+    var evidence: String?
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        try await requestConfirmation(
+            actionName: .add,
+            dialog: "\(connection.name)님의 강점 \(strengths.count)개와 보완할 점 \(growthAreas.count)개를 저장할까요?"
+        )
+        let summary = DotsIntentStore.applyInsight(
+            connectionID: connection.id,
+            strengths: strengths,
+            growthAreas: growthAreas,
+            evidence: evidence
+        )
+        guard summary.didFindConnection else {
+            return .result(dialog: "인맥을 찾지 못했어요.")
+        }
+        if summary.isEmpty {
+            return .result(dialog: "새로 저장할 내용이 없었어요.")
+        }
+        return .result(dialog: "\(connection.name)님에게 강점 \(summary.addedStrengths)개, 보완할 점 \(summary.addedGrowthAreas)개를 저장했어요.")
+    }
+}

@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import AppIntents
 
 /// 인맥 한 명의 상세. 시스템 List를 써서 안전 영역과 접히는 부분을 시스템이 피해 준다.
 struct ConnectionDetailView: View {
@@ -22,6 +23,7 @@ struct ConnectionDetailView: View {
             }
 
             strengthSection
+            growthAreaSection
             noteSection
         }
         .listStyle(.insetGrouped)
@@ -39,6 +41,19 @@ struct ConnectionDetailView: View {
                 } label: {
                     Label("편집", systemImage: "pencil")
                 }
+            }
+        }
+        .alert("보완할 점 추가", isPresented: $viewModel.isAddingGrowthArea) {
+            TextField("예: 일정 공유", text: $viewModel.newGrowthArea)
+            Button("추가") { viewModel.saveNewGrowthArea(for: person, in: dotsStore) }
+            Button("취소", role: .cancel) { viewModel.newGrowthArea = "" }
+        } message: {
+            Text("30자 이하로 적어 주세요.")
+        }
+        .userActivity("dev.dots.viewConnection", isActive: person.peopleID != nil) { activity in
+            // 지금 보고 있는 인맥을 Siri가 "이 사람"으로 알아듣게 한다.
+            if #available(iOS 18.2, *), let entity = ConnectionAppEntity(person: person) {
+                activity.appEntityIdentifier = EntityIdentifier(for: entity)
             }
         }
         .sheet(isPresented: $viewModel.isEditing) {
@@ -126,6 +141,42 @@ struct ConnectionDetailView: View {
             if viewModel.showsCommonOnly {
                 Text(common.isEmpty ? "아직 겹치는 강점이 없어요." : "강조된 강점이 나와 같은 강점이에요.")
             }
+        }
+    }
+
+    // MARK: - 보완할 점
+
+    private var growthAreaSection: some View {
+        let areas = viewModel.growthAreas(of: person)
+
+        return Section {
+            if areas.isEmpty {
+                Text("등록된 보완할 점이 없어요.")
+                    .foregroundStyle(Color.theme.gray)
+            } else {
+                ForEach(areas, id: \.self) { area in
+                    Text(area)
+                        .swipeActions(edge: .trailing) {
+                            Button(role: .destructive) {
+                                dotsStore.removeGrowthArea(area, from: person)
+                            } label: {
+                                Label("삭제", systemImage: "trash")
+                            }
+                        }
+                }
+            }
+
+            if viewModel.canAddGrowthArea(to: person) {
+                Button {
+                    viewModel.beginAddingGrowthArea()
+                } label: {
+                    Label("보완할 점 추가", systemImage: "plus.circle")
+                }
+            }
+        } header: {
+            Text("보완할 점")
+        } footer: {
+            Text("상대를 평가하려는 게 아니라, 함께 일할 때 도움이 될 점을 적어 두는 곳이에요.")
         }
     }
 
