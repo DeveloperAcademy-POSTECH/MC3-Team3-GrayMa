@@ -19,6 +19,9 @@ struct ConnectionAppEntity: AppEntity {
     @Property(title: "이름")
     var name: String
 
+    /// "철수"처럼 성을 뺀 이름. 사람들이 말로 부르는 이름으로도 찾을 수 있게 색인한다.
+    var otherNames: [String] { Self.spokenNames(for: name) }
+
     @Property(title: "회사")
     var company: String
 
@@ -48,6 +51,18 @@ struct ConnectionAppEntity: AppEntity {
         self.growthAreas = growthAreas
     }
 
+    /// 한글 이름 세 글자면 성을 뺀 두 글자를, 공백이 있으면 각 단어를 부르는 이름으로 쓴다.
+    static func spokenNames(for name: String) -> [String] {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        var result = Set<String>()
+        result.formUnion(trimmed.split(separator: " ").map(String.init))
+        if !trimmed.contains(" "), trimmed.count == 3 {
+            result.insert(String(trimmed.dropFirst()))
+        }
+        result.remove(trimmed)
+        return result.sorted()
+    }
+
     /// peopleID가 없는 행은 Siri가 가리킬 수 없으므로 변환하지 않는다.
     init?(person: NetworkingPersonEntity) {
         guard let id = person.peopleID else { return nil }
@@ -70,6 +85,8 @@ extension ConnectionAppEntity: IndexedEntity {
     var attributeSet: CSSearchableItemAttributeSet {
         let attributes = defaultAttributeSet
         attributes.title = name
+        attributes.displayName = name
+        attributes.alternateNames = otherNames
         attributes.contentDescription = [company, job].filter { !$0.isEmpty }.joined(separator: " · ")
         attributes.keywords = strengths
         return attributes
